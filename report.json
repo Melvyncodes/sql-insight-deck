@@ -1,0 +1,101 @@
+{
+  "queries": {
+    "count": "SELECT form AS label, SUM(cracks + glaze) AS value\nFROM inspections\nWHERE month = :month\nGROUP BY form\nORDER BY value DESC, label;",
+    "rate": "SELECT form AS label, SUM(cracks + glaze) AS seconds,\n       SUM(fired) AS fired,\n       ROUND(100.0 * SUM(cracks + glaze) / SUM(fired), 1) AS value\nFROM inspections\nWHERE month = :month\nGROUP BY form\nORDER BY value DESC, label;",
+    "issue": "WITH totals AS (\n    SELECT SUM(cracks) AS cracks, SUM(glaze) AS glaze\n    FROM inspections\n    WHERE month = :month\n)\nSELECT 'Crack' AS label, cracks AS value FROM totals\nUNION ALL\nSELECT 'Glaze flaw' AS label, glaze AS value FROM totals\nORDER BY value DESC, label;"
+  },
+  "periods": {
+    "April": {
+      "count": [
+        {
+          "label": "Mugs",
+          "value": 12
+        },
+        {
+          "label": "Tiles",
+          "value": 8
+        },
+        {
+          "label": "Bowls",
+          "value": 5
+        }
+      ],
+      "rate": [
+        {
+          "label": "Tiles",
+          "seconds": 8,
+          "fired": 40,
+          "value": 20.0
+        },
+        {
+          "label": "Bowls",
+          "seconds": 5,
+          "fired": 50,
+          "value": 10.0
+        },
+        {
+          "label": "Mugs",
+          "seconds": 12,
+          "fired": 120,
+          "value": 10.0
+        }
+      ],
+      "issue": [
+        {
+          "label": "Crack",
+          "value": 13
+        },
+        {
+          "label": "Glaze flaw",
+          "value": 12
+        }
+      ]
+    },
+    "May": {
+      "count": [
+        {
+          "label": "Bowls",
+          "value": 8
+        },
+        {
+          "label": "Tiles",
+          "value": 6
+        },
+        {
+          "label": "Mugs",
+          "value": 5
+        }
+      ],
+      "rate": [
+        {
+          "label": "Bowls",
+          "seconds": 8,
+          "fired": 60,
+          "value": 13.3
+        },
+        {
+          "label": "Tiles",
+          "seconds": 6,
+          "fired": 60,
+          "value": 10.0
+        },
+        {
+          "label": "Mugs",
+          "seconds": 5,
+          "fired": 100,
+          "value": 5.0
+        }
+      ],
+      "issue": [
+        {
+          "label": "Crack",
+          "value": 10
+        },
+        {
+          "label": "Glaze flaw",
+          "value": 9
+        }
+      ]
+    }
+  }
+}
